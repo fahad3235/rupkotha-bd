@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rupkotha BD - Classic Bangla Folk Tales</title>
+<meta name="description" content="Classic Bangla folk tales (rupkotha) retold in English and Bangla. Fully offline library, reader, quiz and character index.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1 id="app-title">Rupkotha BD</h1>
+      <p id="app-subtitle" class="subtitle">Classic Bangla folk tales, retold in English and Bangla</p>
+    </div>
+    <button id="lang-btn" type="button" class="btn lang-btn">Bangla</button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-tab="library" class="tab active" aria-selected="true" data-i18n="tabLibrary">Library</button>
+    <button type="button" role="tab" data-tab="reader" class="tab" aria-selected="false" data-i18n="tabReader">Reader</button>
+    <button type="button" role="tab" data-tab="quiz" class="tab" aria-selected="false" data-i18n="tabQuiz">Quiz</button>
+    <button type="button" role="tab" data-tab="characters" class="tab" aria-selected="false" data-i18n="tabCharacters">Characters</button>
+    <button type="button" role="tab" data-tab="progress" class="tab" aria-selected="false" data-i18n="tabProgress">My Progress</button>
+    <button type="button" role="tab" data-tab="data" class="tab" aria-selected="false" data-i18n="tabData">Data</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Library -->
+  <section id="view-library" class="tabview" aria-label="Library">
+    <div class="toolbar">
+      <input id="lib-search" type="search" data-i18n-ph="searchPh" placeholder="Search tales, morals, characters..." autocomplete="off">
+      <div id="type-chips" class="chips">
+        <button type="button" class="chip active" data-type="all" data-i18n="typeAll">All</button>
+        <button type="button" class="chip" data-type="fairy" data-i18n="typeFairy">Fairy tale</button>
+        <button type="button" class="chip" data-type="fable" data-i18n="typeFable">Animal fable</button>
+        <button type="button" class="chip" data-type="trickster" data-i18n="typeTrickster">Trickster</button>
+        <button type="button" class="chip" data-type="humour" data-i18n="typeHumour">Humour</button>
+      </div>
+      <div id="age-chips" class="chips">
+        <button type="button" class="chip active" data-age="all" data-i18n="ageAll">All ages</button>
+        <button type="button" class="chip" data-age="5-10">5-10</button>
+        <button type="button" class="chip" data-age="6-12">6-12</button>
+      </div>
+      <div class="toolbar-row">
+        <button id="fav-only-btn" type="button" class="btn" data-i18n="favOnly">Favourites only</button>
+        <span id="lib-count" class="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div id="lib-host" class="grid"></div>
+    <p id="lib-empty" class="empty" hidden data-i18n="emptyLibrary">No tales match your search. Try a different word or clear the filters.</p>
+  </section>
+
+  <!-- Reader -->
+  <section id="view-reader" class="tabview" aria-label="Reader" hidden>
+    <div id="reader-empty" class="empty-box">
+      <p data-i18n="readerPick">Pick a tale from the Library to start reading.</p>
+      <button id="go-library" type="button" class="btn primary" data-i18n="goLibrary">Go to Library</button>
+    </div>
+    <div id="reader-view" hidden>
+      <div class="reader-top">
+        <button id="reader-back" type="button" class="btn" data-i18n="backLibrary">&larr; Library</button>
+        <div class="font-controls" role="group" aria-label="Font size">
+          <button id="font-minus" type="button" class="btn" aria-label="Smaller text">A-</button>
+          <button id="font-plus" type="button" class="btn" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+      <div class="read-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="read-bar" class="read-bar"></div>
+      </div>
+      <h2 id="reader-title"></h2>
+      <p id="reader-title-bn" class="reader-alt-title"></p>
+      <p id="reader-meta" class="reader-meta"></p>
+      <div id="reader-body" class="reader-body"></div>
+      <div class="reader-box origin-box">
+        <h3 data-i18n="originLabel">Origin</h3>
+        <p id="reader-origin"></p>
+      </div>
+      <div class="reader-box moral-box">
+        <h3 data-i18n="moralLabel">Moral</h3>
+        <p id="reader-moral"></p>
+      </div>
+      <div class="reader-actions">
+        <button id="mark-read" type="button" class="btn primary" data-i18n="markRead">Mark as read</button>
+      </div>
+      <div class="reader-nav">
+        <button id="prev-tale" type="button" class="btn" data-i18n="prevTale">&larr; Previous tale</button>
+        <button id="next-tale" type="button" class="btn" data-i18n="nextTale">Next tale &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="view-quiz" class="tabview" aria-label="Quiz" hidden>
+    <div id="quiz-home" class="empty-box">
+      <h2 data-i18n="tabQuiz">Quiz</h2>
+      <p data-i18n="quizIntro">10 questions from the 8 tales. Best score is saved on this device.</p>
+      <p id="quiz-best-line" class="quiz-best"></p>
+      <button id="quiz-start" type="button" class="btn primary" data-i18n="quizStart">Start quiz</button>
+    </div>
+    <div id="quiz-play" hidden>
+      <p id="quiz-progress" class="quiz-progress" aria-live="polite"></p>
+      <h2 id="quiz-q" class="quiz-q"></h2>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+      <button id="quiz-next" type="button" class="btn primary" hidden data-i18n="quizNext">Next</button>
+    </div>
+    <div id="quiz-result" hidden>
+      <h2 id="quiz-score"></h2>
+      <p id="quiz-best-result" class="quiz-best"></p>
+      <h3 data-i18n="quizReview">Answer review</h3>
+      <div id="quiz-review"></div>
+      <button id="quiz-again" type="button" class="btn primary" data-i18n="quizAgain">Play again</button>
+    </div>
+  </section>
+
+  <!-- Characters -->
+  <section id="view-characters" class="tabview" aria-label="Characters" hidden>
+    <h2 data-i18n="charTitle">Characters</h2>
+    <p data-i18n="charIntro">Everyone who appears in the tales. Tap a character to read their tale.</p>
+    <div id="char-host" class="grid"></div>
+  </section>
+
+  <!-- Progress -->
+  <section id="view-progress" class="tabview" aria-label="My Progress" hidden>
+    <h2 data-i18n="tabProgress">My Progress</h2>
+    <div class="stats">
+      <div class="stat"><span id="stat-read" class="stat-num">0/8</span><span data-i18n="progRead">Tales read</span></div>
+      <div class="stat"><span id="stat-quiz" class="stat-num">-</span><span data-i18n="progQuiz">Quiz best score</span></div>
+      <div class="stat"><span id="stat-favs" class="stat-num">0</span><span data-i18n="progFavs">Favourites</span></div>
+    </div>
+    <h3 data-i18n="progReadList">Tales you have read</h3>
+    <p id="prog-none" class="empty" data-i18n="progNoneRead">No tales read yet. Open a tale and tap "Mark as read".</p>
+    <div id="read-list" class="read-list"></div>
+    <div class="danger-zone">
+      <h3 data-i18n="progErase">Erase all progress</h3>
+      <p data-i18n="progEraseHint">Type DELETE to erase read tales, favourites and your quiz best score.</p>
+      <div class="erase-row">
+        <input id="erase-input" type="text" placeholder="DELETE" autocomplete="off" aria-label="Type DELETE to confirm">
+        <button id="erase-btn" type="button" class="btn danger" data-i18n="confirm">Erase</button>
+      </div>
+      <p id="erase-msg" class="msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section id="view-data" class="tabview" aria-label="Data" hidden>
+    <h2 data-i18n="dataTitle">Your data</h2>
+    <p data-i18n="dataIntro">Export your progress as a JSON file, or import a backup made by this app.</p>
+    <div class="data-actions">
+      <button id="export-btn" type="button" class="btn primary" data-i18n="dataExport">Export JSON</button>
+      <label class="btn" for="import-file" data-i18n="dataImport">Import JSON</label>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="danger-zone">
+      <h3 data-i18n="dataErase">Erase all data</h3>
+      <p data-i18n="progEraseHint">Type DELETE to erase read tales, favourites and your quiz best score.</p>
+      <div class="erase-row">
+        <input id="data-erase-input" type="text" placeholder="DELETE" autocomplete="off" aria-label="Type DELETE to confirm">
+        <button id="data-erase-btn" type="button" class="btn danger" data-i18n="confirm">Erase</button>
+      </div>
+    </div>
+    <p id="data-msg" class="msg" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p id="site-footer">Retold in the app's own words from the well-known folk versions; details vary by telling. Not a scholarly edition. Fully offline - no network requests, all data stays on your device.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
